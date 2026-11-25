@@ -222,6 +222,7 @@ projects:
     color: "#7F77DD"
     textColor: "#3C3489"
     bgLight: "#EEEDFE"
+    showcase: true
 
   - title: "finder"
     dateCreated: "2025-11-17"
