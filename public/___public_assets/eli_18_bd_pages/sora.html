@@ -1,0 +1,535 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Soras Werkstatt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sora:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: eine Bauplan-Werkbank bei Nacht – Raster im Hintergrund, Inhalte als beschriftete Baugruppen, ein Terminal als Herzstück */
+:root {
+  --bg: #0a0f2c;
+  --panel: #111943;
+  --panel-2: #17215a;
+  --line: rgba(140, 160, 255, 0.16);
+  --grid: rgba(120, 140, 255, 0.07);
+  --fg: #e9ebff;
+  --muted: #a1a9dc;
+  --tech: #ff45b5;
+  --tech-soft: rgba(255, 69, 181, 0.14);
+  --cyan: #7be4ff;
+  --ok: #7dffb0;
+  --f-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Sora", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 300;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg);
+}
+a { color: var(--tech); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Navigation */
+nav.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--f-mono); font-size: 14px; color: var(--muted); text-decoration: none; }
+.brand b { color: var(--tech); font-weight: 600; }
+nav.top ul { list-style: none; display: flex; gap: 4px 20px; margin: 0; padding: 0; flex-wrap: wrap; }
+nav.top ul a { color: var(--fg); text-decoration: none; font-family: var(--f-display); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
+nav.top ul a:hover { color: var(--tech); }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+#circuit { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; padding-block: 88px 72px; pointer-events: none; }
+.hero .wrap > * { pointer-events: auto; }
+.eyebrow { font-family: var(--f-mono); font-size: 13px; color: var(--cyan); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 18px; }
+.hero h1 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(44px, 9vw, 104px); line-height: .95; margin: 0 0 24px;
+  letter-spacing: -0.01em; text-wrap: balance;
+}
+.hero h1 .glow { color: var(--tech); text-shadow: 0 0 28px rgba(255, 69, 181, .55); }
+.hero p.lead { font-size: clamp(17px, 2.2vw, 21px); max-width: 34ch; color: var(--fg); margin: 0 0 28px; }
+.hint { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.status {
+  display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-family: var(--f-mono); font-size: 13px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 8px 14px; margin-bottom: 18px; max-width: 100%;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); flex: none; }
+
+/* Sektionen */
+section.block { padding-block: 72px; border-bottom: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; flex-wrap: wrap; }
+.sec-head .tag { font-family: var(--f-mono); font-size: 12px; color: var(--tech); border: 1px solid var(--tech); padding: 2px 8px; border-radius: 3px; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: clamp(28px, 4.5vw, 42px); margin: 0; line-height: 1.1; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-weight: 600; font-size: 21px; margin: 0 0 6px; line-height: 1.2; }
+
+/* Über mich */
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+.about > div { min-width: 0; }
+.about p { margin: 0 0 16px; max-width: 62ch; }
+.spec { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
+.spec h3 { font-size: 13px; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding: 12px 16px; margin: 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.spec dl { margin: 0; display: grid; grid-template-columns: auto 1fr; }
+.spec dt, .spec dd { padding: 10px 16px; border-bottom: 1px dashed var(--line); margin: 0; }
+.spec dt { font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 13px; }
+.spec dd { font-weight: 400; }
+.spec dd .pink { color: var(--tech); font-weight: 600; }
+.spec dl > :nth-last-child(-n+2) { border-bottom: 0; }
+
+/* Projekte */
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.proj { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 10px; position: relative; transition: border-color .2s, transform .2s; }
+.proj:hover { border-color: var(--tech); transform: translateY(-2px); }
+.proj .meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.pill { font-family: var(--f-mono); font-size: 11px; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.pill.live { background: rgba(125, 255, 176, .12); color: var(--ok); }
+.pill.beta { background: var(--tech-soft); color: var(--tech); }
+.pill.oops { background: rgba(123, 228, 255, .12); color: var(--cyan); }
+.proj p { margin: 0; color: var(--muted); font-size: 15px; }
+.bar { height: 6px; background: var(--panel-2); border-radius: 99px; overflow: hidden; margin-top: auto; }
+.bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--tech), var(--cyan)); border-radius: 99px; }
+.barlabel { font-family: var(--f-mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+
+/* Logbuch */
+.log { display: grid; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.entry { position: relative; padding: 0 0 32px 28px; max-width: 70ch; }
+.entry::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 2px; background: var(--bg); border: 2px solid var(--tech); transform: rotate(45deg); }
+.entry .when { font-family: var(--f-mono); font-size: 12px; color: var(--cyan); letter-spacing: .05em; }
+.entry p { margin: 6px 0 0; }
+.entry.big::before { background: var(--tech); box-shadow: 0 0 14px var(--tech); }
+
+/* Terminal */
+.term { background: #060920; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 69, 181, .08), 0 20px 60px rgba(0, 0, 0, .4); }
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line); font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--panel-2); display: inline-block; }
+.term-bar i:first-child { background: var(--tech); }
+.term-out { font-family: var(--f-mono); font-size: 14px; line-height: 1.6; padding: 16px; height: 320px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; }
+.term-out .p { color: var(--tech); }
+.term-out .c { color: var(--cyan); }
+.term-out .m { color: var(--muted); }
+.term-in { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 14px; }
+.term-in label { color: var(--tech); white-space: nowrap; }
+.term-in input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--fg); font: inherit; outline: none; caret-color: var(--tech); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips button { font-family: var(--f-mono); font-size: 12px; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.chips button:hover { border-color: var(--tech); color: var(--tech); }
+
+/* Kontakt */
+.contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start; }
+.contact > * { min-width: 0; }
+form { display: grid; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+form label { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: grid; gap: 6px; }
+input[type=text], select, textarea { font: 400 15px var(--f-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; width: 100%; }
+input[type=text]:focus, select:focus, textarea:focus { border-color: var(--tech); outline: none; box-shadow: 0 0 0 3px var(--tech-soft); }
+textarea { min-height: 120px; resize: vertical; }
+.btn { font-family: var(--f-display); font-weight: 600; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; background: var(--tech); color: #1a0312; border: 0; border-radius: 6px; padding: 12px 20px; cursor: pointer; justify-self: start; transition: box-shadow .2s; }
+.btn:hover { box-shadow: 0 0 24px rgba(255, 69, 181, .6); }
+.sent { font-family: var(--f-mono); font-size: 14px; color: var(--ok); margin: 0; }
+
+footer { padding-block: 40px 56px; font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer p { margin: 0; max-width: 60ch; }
+
+@media (max-width: 760px) {
+  .about, .contact { grid-template-columns: 1fr; }
+  .hero .wrap { padding-block: 56px 48px; }
+  section.block { padding-block: 56px; }
+  nav.top ul { gap: 4px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .proj { transition: none; }
+}
+</style>
+
+<nav class="top" aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a class="brand" href="#start"><b>sora</b>@werkstatt:~</a>
+    <ul>
+      <li><a href="#ueber">Über mich</a></li>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#logbuch">Logbuch</a></li>
+      <li><a href="#terminal">Terminal</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="start">
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="status"><span class="dot"></span><span>Status: in der Werkstatt · Mech-Kniegelenk quietscht wieder</span></div>
+    <p class="eyebrow">Elementarmeisterin der Technologie</p>
+    <h1>Hi, ich bin <span class="glow">Sora.</span></h1>
+    <p class="lead">Ich baue Dinge. Und manchmal baue ich sie um, während sie noch fahren.</p>
+    <p class="hint">↳ Zieh die Maus oder den Finger über diesen Bereich. So fühlt sich mein Element an.</p>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="ueber">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">01.ÜBER</span><h2>Wer hier lötet</h2></div>
+      <div class="about">
+        <div>
+          <p>Ich bin in Imperium aufgewachsen. Dort war ich in der Technikverwaltung eine der Besten, und ich war ziemlich stolz darauf. Bis ich herausgefunden habe, wofür meine Erfindungen eigentlich benutzt wurden: Imperium bezieht seine Energie von gefangenen Drachen. Daraufhin bin ich gegangen.</p>
+          <p>In der Crossroads habe ich Arin getroffen, und zusammen haben wir Riyu gefunden, einen kleinen Drachen, der inzwischen alles andere als klein ist. Heute lebe ich mit den Ninja im Kloster des Spinjitzu, und Lloyd ist mein Lehrer. Er sagt, ich soll weniger grübeln. Ich arbeite dran. Wahrscheinlich mit einer Tabelle.</p>
+          <p>Mein Element ist Technologie. Ich kann Maschinen spüren, auseinandernehmen und neu zusammensetzen, ohne Schraubenzieher. Trotzdem hab ich immer einen dabei. Man weiß ja nie.</p>
+        </div>
+        <aside class="spec" aria-label="Datenblatt">
+          <h3>Datenblatt · Rev. 3</h3>
+          <dl>
+            <dt>Element</dt><dd><span class="pink">Technologie</span></dd>
+            <dt>Farbe</dt><dd>Pink, wenn's leuchtet</dd>
+            <dt>Zuhause</dt><dd>Kloster des Spinjitzu</dd>
+            <dt>Lehrer</dt><dd>Lloyd</dd>
+            <dt>Beste Freund</dt><dd>Arin</dd>
+            <dt>Drache</dt><dd>Riyu (frisst Werkzeug)</dd>
+            <dt>Waffen</dt><dd>Zwei Katanas</dd>
+            <dt>Frisur</dt><dd>Zwei Dutts, funktional</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projekte">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">02.PROJEKTE</span><h2>Auf der Werkbank</h2></div>
+      <div class="projects">
+        <article class="proj">
+          <div class="meta"><span>MK-IV</span><span class="pill live">Im Einsatz</span></div>
+          <h3>Elementar-Tech-Mech</h3>
+          <p>Mein Kampf-Mech, gebaut aus Schrott von den Märkten der Crossroads. Wird nach jedem Kampf ein bisschen besser und ein bisschen verbeulter.</p>
+          <div class="barlabel"><span>Wartung</span><span>72 %</span></div>
+          <div class="bar"><span style="width:72%"></span></div>
+        </article>
+        <article class="proj">
+          <div class="meta"><span>BK-2</span><span class="pill live">Im Einsatz</span></div>
+          <h3>Mein Bike</h3>
+          <p>Schnell, wendig und ebenfalls aus Altteilen zusammengebaut. Arin darf es nicht mehr fahren. Er weiß, warum.</p>
+          <div class="barlabel"><span>Wartung</span><span>88 %</span></div>
+          <div class="bar"><span style="width:88%"></span></div>
+        </article>
+        <article class="proj">
+          <div class="meta"><span>RY-01</span><span class="pill beta">Beta</span></div>
+          <h3>Drachen-Übersetzer</h3>
+          <p>Soll Riyus Geräusche in Worte übersetzen. Bisherige Ergebnisse: „Hunger“, „Hunger“ und einmal „Arin ist komisch“. Das letzte könnte ein Bug sein.</p>
+          <div class="barlabel"><span>Fortschritt</span><span>35 %</span></div>
+          <div class="bar"><span style="width:35%"></span></div>
+        </article>
+        <article class="proj">
+          <div class="meta"><span>NJ-07</span><span class="pill beta">Beta</span></div>
+          <h3>Ausrüstungs-Upgrades fürs Team</h3>
+          <p>Kleine Verbesserungen an der Ausrüstung der anderen. Die meisten merken es erst, wenn es ihnen den Hals rettet. Ist okay so.</p>
+          <div class="barlabel"><span>Fortschritt</span><span>60 %</span></div>
+          <div class="bar"><span style="width:60%"></span></div>
+        </article>
+        <article class="proj">
+          <div class="meta"><span>TE-99</span><span class="pill oops">Pausiert</span></div>
+          <h3>Selbstrührender Teekessel</h3>
+          <p>Hat sich nach drei Minuten zum Kessel-Mech umgebaut. Ich war das nicht. Okay, doch, ich war es, aber nicht mit Absicht.</p>
+          <div class="barlabel"><span>Fortschritt</span><span>110 %</span></div>
+          <div class="bar"><span style="width:100%"></span></div>
+        </article>
+        <article class="proj">
+          <div class="meta"><span>WEB-1</span><span class="pill live">Online</span></div>
+          <h3>Diese Website</h3>
+          <p>Selbst gebaut, an einem Abend, an dem eigentlich Meditation dran war. Bitte nicht Lloyd erzählen.</p>
+          <div class="barlabel"><span>Fortschritt</span><span>100 %</span></div>
+          <div class="bar"><span style="width:100%"></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="logbuch">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">03.LOGBUCH</span><h2>Werkstatt-Logbuch</h2></div>
+      <div class="log">
+        <div class="entry big">
+          <span class="when">EINTRAG #112 · SPINJITZU</span>
+          <h3>Ich hab's geschafft. Ein echter Tornado.</h3>
+          <p>Nach unzähligen Versuchen: ein richtiger Spinjitzu-Tornado, und er war pink. Arin hat so laut gejubelt, dass Riyu sich erschreckt hat. Ich hab danach zehn Minuten nur gegrinst. Zählt das als Meditation?</p>
+        </div>
+        <div class="entry">
+          <span class="when">EINTRAG #098 · MECH</span>
+          <h3>Kniegelenk, die dritte</h3>
+          <p>Das linke Knie vom Mech quietscht wieder. Ich hab es mit drei verschiedenen Fetten probiert. Riyu hat zwei davon gegessen. Neue Regel: Schmiermittel nicht mehr auf dem Boden lagern.</p>
+        </div>
+        <div class="entry">
+          <span class="when">EINTRAG #087 · TRAINING</span>
+          <h3>Lloyd sagt: „Vertrau dir.“</h3>
+          <p>Ich habe gefragt, ob es dafür eine Anleitung gibt. Er hat gelacht und ist gegangen. Ich glaube, das war die Antwort.</p>
+        </div>
+        <div class="entry">
+          <span class="when">EINTRAG #061 · VERGANGENHEIT</span>
+          <h3>Etwas Altes kaputtgemacht</h3>
+          <p>Heute habe ich Technik zerstört, die ich früher selbst für Imperium entworfen habe. Es hat sich schwerer angefühlt als jeder Kampf. Und danach leichter als alles andere.</p>
+        </div>
+        <div class="entry">
+          <span class="when">EINTRAG #001 · ANFANG</span>
+          <h3>Neues Logbuch, neue Werkstatt</h3>
+          <p>Erster Eintrag. Die Werkstatt ist ein Tisch, eine Kiste Schrott und ein Drache, der auf der Kiste schläft. Reicht für den Anfang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="terminal">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">04.TERMINAL</span><h2>Frag meine Werkstatt</h2></div>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>werkstatt-terminal · v3.2</span></div>
+        <div class="term-out" id="out" role="log" aria-live="polite"></div>
+        <form class="term-in" id="termform" autocomplete="off" style="display:flex;padding:10px 16px;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;gap:8px">
+          <label for="cmd">sora@werkstatt:~$</label>
+          <input id="cmd" type="text" spellcheck="false" aria-label="Befehl eingeben" placeholder="help">
+        </form>
+      </div>
+      <div class="chips" aria-label="Schnellbefehle">
+        <button type="button" data-cmd="help">help</button>
+        <button type="button" data-cmd="arin">arin</button>
+        <button type="button" data-cmd="riyu">riyu</button>
+        <button type="button" data-cmd="lloyd">lloyd</button>
+        <button type="button" data-cmd="spinjitzu">spinjitzu</button>
+        <button type="button" data-cmd="scan">scan</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="kontakt">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <div class="sec-head"><span class="tag">05.KONTAKT</span><h2>Schreib mir</h2></div>
+          <p>Kaputter Mech? Seltsame Maschine gefunden? Drache isst deine Werkzeuge? Schick mir eine Nachricht. Ich antworte, sobald der Lötkolben abgekühlt ist.</p>
+          <p class="hint">Keine Aufträge für Imperium. Danke.</p>
+        </div>
+        <form id="contactform">
+          <label for="name">Name<input id="name" type="text" value="Arin" required></label>
+          <label for="topic">Worum geht's?
+            <select id="topic">
+              <option>Reparatur</option>
+              <option>Mech-Anfrage</option>
+              <option selected>Drachen-Notfall</option>
+              <option>Einfach Hallo</option>
+            </select>
+          </label>
+          <label for="msg">Nachricht<textarea id="msg" required>Riyu hat schon wieder deinen Schraubenschlüssel. Der kleine. Ich hab nichts gesehen.</textarea></label>
+          <button class="btn" type="submit">Senden</button>
+          <p class="sent" id="sent" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Gebaut von Sora, mit zu viel Kaffee und einem Drachen auf der Tastatur.</p>
+    <p>Inoffizielles Fanprojekt. Keine Verbindung zur LEGO Gruppe. NINJAGO ist eine Marke der LEGO Gruppe.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Hero: pinke Schaltkreise wachsen zum Zeiger ---------- */
+(function () {
+  const cv = document.getElementById('circuit');
+  const ctx = cv.getContext('2d');
+  const hero = cv.parentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = 28;
+  let W = 0, H = 0, dpr = 1, traces = [];
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  const snap = v => Math.round(v / G) * G;
+  const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+
+  function spawn(x, y, n) {
+    for (let i = 0; i < n; i++) {
+      const d = dirs[(Math.random() * 4) | 0];
+      traces.push({ pts: [[snap(x), snap(y)]], d, life: 6 + (Math.random() * 10 | 0), age: 0, t: 0 });
+    }
+    if (traces.length > 160) traces.splice(0, traces.length - 160);
+  }
+
+  function step(tr) {
+    const last = tr.pts[tr.pts.length - 1];
+    if (Math.random() < 0.35) {
+      const opts = dirs.filter(d => !(d[0] === -tr.d[0] && d[1] === -tr.d[1]));
+      tr.d = opts[(Math.random() * opts.length) | 0];
+    }
+    tr.pts.push([last[0] + tr.d[0] * G, last[1] + tr.d[1] * G]);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const tr of traces) {
+      const a = Math.max(0, 1 - tr.age / 260);
+      ctx.strokeStyle = `rgba(255,69,181,${0.75 * a})`;
+      ctx.shadowColor = 'rgba(255,69,181,.8)';
+      ctx.shadowBlur = 8 * a;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      tr.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.stroke();
+      const e = tr.pts[tr.pts.length - 1];
+      ctx.fillStyle = `rgba(255,69,181,${a})`;
+      ctx.beginPath(); ctx.arc(e[0], e[1], 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(123,228,255,${0.6 * a})`;
+      ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.arc(tr.pts[0][0], tr.pts[0][1], 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function tick() {
+    for (const tr of traces) {
+      tr.age++;
+      if (tr.pts.length < tr.life && ++tr.t % 4 === 0) step(tr);
+    }
+    traces = traces.filter(t => t.age < 260);
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  size();
+  addEventListener('resize', size);
+
+  // Startzustand: ein paar Schaltkreise sind sofort sichtbar
+  for (let i = 0; i < 14; i++) {
+    const x = W * (0.45 + Math.random() * 0.55), y = H * Math.random();
+    spawn(x, y, 1);
+  }
+  traces.forEach(tr => { for (let k = 0; k < tr.life; k++) step(tr); tr.age = 0; });
+
+  if (reduce) { traces.forEach(t => t.age = 0); draw(); return; }
+
+  let lastSpawn = 0;
+  hero.addEventListener('pointermove', e => {
+    const now = performance.now();
+    if (now - lastSpawn < 60) return;
+    lastSpawn = now;
+    const r = cv.getBoundingClientRect();
+    spawn(e.clientX - r.left, e.clientY - r.top, 2);
+  });
+  hero.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect();
+    spawn(e.clientX - r.left, e.clientY - r.top, 8);
+  });
+  setInterval(() => { if (!document.hidden) spawn(W * Math.random(), H * Math.random(), 1); }, 900);
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- Terminal ---------- */
+(function () {
+  const out = document.getElementById('out');
+  const input = document.getElementById('cmd');
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  const cmds = {
+    help: () => `<span class="c">Verfügbare Befehle:</span>
+  wer        – kurz über mich
+  projekte   – was gerade auf der Werkbank liegt
+  arin       – mein bester Freund
+  riyu       – unser Drache
+  lloyd      – mein Lehrer
+  spinjitzu  – ein heikles Thema
+  imperium   – noch heikler
+  scan       – Element-Scan der Umgebung
+  clear      – Bildschirm leeren`,
+    wer: () => `Sora. Erfinderin, Ninja in Ausbildung, Elementarmeisterin der Technologie.
+Wenn etwas Kabel hat, rede ich mit ihm.`,
+    projekte: () => `MK-IV   Elementar-Tech-Mech ....... <span class="c">im Einsatz</span>
+BK-2    Bike ..................... <span class="c">im Einsatz</span>
+RY-01   Drachen-Übersetzer ....... <span class="p">beta</span>
+TE-99   Teekessel ................ <span class="m">pausiert (lebt jetzt draußen)</span>`,
+    arin: () => `Arin ist mein bester Freund. Er ist laut, mutig und stürzt sich in Sachen,
+bevor er nachdenkt. Ich denke nach, bevor ich mich in Sachen stürze.
+Zusammen ergibt das ungefähr einen vernünftigen Menschen.`,
+    riyu: () => `Riyu. Haben wir zusammen gefunden, als er noch klein war.
+Inzwischen ist er groß. Er frisst immer noch Schraubenschlüssel.
+<span class="m">[Übersetzer RY-01]: "Hunger."</span>`,
+    lloyd: () => `Mein Lehrer. Er glaubt an mich, auch an Tagen, an denen ich es nicht tue.
+Er sagt, wir zwei sind uns ähnlicher, als ich denke. Ich glaube, er hat recht.`,
+    spinjitzu: () => `Status: <span class="c">funktioniert!</span>
+Hat lange gedauert. Sehr lange. Aber der Tornado ist echt, und er ist pink.`,
+    imperium: () => `Da komme ich her. Da gehe ich nicht zurück.
+<span class="m">Keine Technik sollte auf dem Leid von Drachen laufen.</span>`,
+    scan: () => {
+      const n = 3 + (Math.random() * 6 | 0);
+      return `Scanne Umgebung …
+${n} Geräte gefunden. Eins davon ist dein Bildschirm.
+<span class="p">Hallo, Bildschirm.</span> Er sagt, du solltest mehr blinzeln.`;
+    },
+    sudo: () => `<span class="p">Zugriff verweigert.</span> Netter Versuch. Das hat Arin auch schon probiert.`,
+    ninjago: () => `Die Welt ist seit dem Merge ein bisschen größer und viel chaotischer.
+Für eine Erfinderin ist das ehrlich gesagt ziemlich gut.`
+  };
+
+  function print(html) { out.insertAdjacentHTML('beforeend', html + '\n'); out.scrollTop = out.scrollHeight; }
+
+  function run(raw) {
+    const c = raw.trim().toLowerCase();
+    print(`<span class="p">sora@werkstatt:~$</span> ${esc(raw)}`);
+    if (!c) return;
+    if (c === 'clear') { out.innerHTML = ''; return; }
+    const f = cmds[c];
+    print(f ? f() : `<span class="m">Befehl "${esc(c)}" nicht gefunden. Tippe </span>help`);
+  }
+
+  print(`<span class="m">Werkstatt-Terminal v3.2 bereit. Riyu-Schutz aktiviert.</span>`);
+  run('help');
+
+  document.getElementById('termform').addEventListener('submit', e => {
+    e.preventDefault(); run(input.value); input.value = '';
+  });
+  document.querySelectorAll('[data-cmd]').forEach(b =>
+    b.addEventListener('click', () => run(b.dataset.cmd)));
+})();
+
+/* ---------- Kontakt ---------- */
+document.getElementById('contactform').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim() || 'Unbekannt';
+  const s = document.getElementById('sent');
+  s.textContent = `✓ Danke, ${name}! Deine Nachricht liegt im Ausgangskorb. Antwort kommt, sobald der Lötkolben kalt ist.`;
+  s.hidden = false;
+});
+</script>
+
+</body></html>

@@ -1,0 +1,427 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lloyds Dojo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: eine persönliche Seite wie ein Dojo-Schwarzes-Brett – Energie-Hero, dann Kacheln im Raster, Gästebuch am Ende. Bewusst ein Look (Waldnacht + Gold). */
+:root {
+  --ground: #0d1f17;
+  --ground-2: #13291f;
+  --panel: #18342a;
+  --line: #2a4d3e;
+  --ink: #e9f3ec;
+  --muted: #9dbcac;
+  --jade: #4ee08f;
+  --gold: #f2c14e;
+  --ember: #ff7a59;
+  --f-display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
+  --f-body: "M PLUS Rounded 1c", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+a { color: var(--jade); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+nav.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+.logo { font-family: var(--f-display); font-size: 1.15rem; color: var(--ink); text-decoration: none; letter-spacing: .02em; }
+.logo span { color: var(--jade); }
+nav.top ul { list-style: none; display: flex; gap: 4px 18px; margin: 0; padding: 0; flex-wrap: wrap; }
+nav.top ul a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .9rem; }
+nav.top ul a:hover { color: var(--gold); }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+#energy { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; padding-block: 72px 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 .glow { color: var(--jade); text-shadow: 0 0 24px color-mix(in srgb, var(--jade) 55%, transparent); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 34ch; margin: 18px 0 0; }
+
+.status {
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: grid; gap: 14px;
+  min-width: 0;
+}
+.status h2 { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; font-weight: 600; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; }
+.row b { font-weight: 700; text-align: right; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--jade); margin-right: 6px; box-shadow: 0 0 10px var(--jade); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.meter { height: 10px; background: var(--ground); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+.meter i { display: block; height: 100%; width: 87%; background: linear-gradient(90deg, var(--jade), var(--gold)); }
+.meter-label { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Sections */
+section.block { padding-block: 64px 8px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+.sec-head h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0; }
+.sec-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; }
+.about p { margin: 0 0 14px; max-width: 62ch; }
+.facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.facts span { color: var(--muted); }
+.facts b { text-align: right; }
+
+/* Blog */
+.posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.post { background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.post time { font-family: var(--f-mono); font-size: .78rem; color: var(--gold); }
+.post h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; text-wrap: balance; }
+.post p { margin: 0; color: var(--muted); font-size: .95rem; }
+.post details summary { cursor: pointer; color: var(--jade); font-weight: 700; font-size: .9rem; margin-top: auto; }
+.post details[open] summary { margin-bottom: 8px; }
+.post details p { color: var(--ink); margin-bottom: 8px; }
+.tag { align-self: flex-start; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+
+/* Training */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: .95rem; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--ground-2); }
+tr:last-child td { border-bottom: 0; }
+td.day { font-weight: 800; }
+td.time { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.pill { display: inline-block; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
+.pill.hart { background: color-mix(in srgb, var(--ember) 22%, transparent); color: var(--ember); }
+.pill.mittel { background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--gold); }
+.pill.chill { background: color-mix(in srgb, var(--jade) 18%, transparent); color: var(--jade); }
+
+/* Team */
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.member { border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; min-width: 0; }
+.el { grid-row: span 2; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-family: var(--f-display); font-size: 1.1rem; color: var(--ground); }
+.member h3 { margin: 0; font-size: 1.05rem; }
+.member p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+
+/* Faves */
+.faves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.fave { border-top: 3px solid var(--jade); padding-top: 12px; }
+.fave:nth-child(2) { border-color: var(--gold); }
+.fave:nth-child(3) { border-color: var(--ember); }
+.fave:nth-child(4) { border-color: var(--muted); }
+.fave h3 { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+.fave p { margin: 0; font-weight: 700; }
+.fave small { display: block; color: var(--muted); font-weight: 400; font-size: .88rem; margin-top: 4px; }
+
+/* Guestbook */
+.gb { display: grid; grid-template-columns: 1fr 1.3fr; gap: 28px; align-items: start; }
+form.sign { background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 14px; }
+label { font-weight: 700; font-size: .9rem; display: grid; gap: 6px; }
+input, textarea {
+  font: inherit; color: var(--ink); background: var(--ground);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%;
+}
+textarea { min-height: 96px; resize: vertical; }
+button {
+  font: inherit; font-weight: 800; cursor: pointer;
+  background: var(--jade); color: var(--ground);
+  border: 0; border-radius: 10px; padding: 12px 18px;
+  transition: transform .15s, background .15s;
+}
+button:hover { background: var(--gold); transform: translateY(-1px); }
+.hint { font-size: .8rem; color: var(--muted); margin: 0; }
+.entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.entry { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; }
+.entry.new { border-color: var(--gold); }
+.entry .who { font-weight: 800; }
+.entry .who small { font-family: var(--f-mono); font-weight: 400; color: var(--muted); font-size: .75rem; margin-left: 8px; }
+.entry p { margin: 2px 0 0; color: var(--muted); }
+.entry .reply { color: var(--jade); font-size: .9rem; margin-top: 4px; }
+
+footer { margin-top: 72px; border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px 32px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
+.counter { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .about, .gb { grid-template-columns: 1fr; }
+  .posts, .team { grid-template-columns: 1fr 1fr; }
+  .faves { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .posts, .team { grid-template-columns: 1fr; }
+  .hero .wrap { padding-block: 48px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<nav class="top" aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a class="logo" href="#top">LLOYD<span>.</span>DOJO</a>
+    <ul>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#gaestebuch">Gästebuch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="energy" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Grüner Ninja · Persönliche Seite</p>
+      <h1>Hey, ich bin <span class="glow">Lloyd.</span></h1>
+      <p class="lede">Ninja, Teamleiter, Comic-Nerd. Hier schreibe ich auf, was im Kloster so los ist, wenn ich nicht gerade die Stadt rette.</p>
+    </div>
+    <aside class="status" aria-label="Aktueller Status">
+      <h2>Status gerade</h2>
+      <div class="row"><span><span class="dot"></span>Online</span><b>Kloster, Dachterrasse</b></div>
+      <div class="row"><span>Mache gerade</span><b>Meditieren (versuche es)</b></div>
+      <div class="row"><span>Laune</span><b>Gut, hab Kekse gefunden</b></div>
+      <div>
+        <div class="meter-label"><span>Energie-Level</span><span>87 %</span></div>
+        <div class="meter" role="meter" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" aria-label="Energie-Level"><i></i></div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section class="block wrap" id="ueber-mich">
+    <div class="sec-head"><h2>Über mich</h2><p>Kurz gesagt: Es ist kompliziert.</p></div>
+    <div class="about">
+      <div>
+        <p>Früher wollte ich ehrlich gesagt der größte Bösewicht von allen werden. Hat nicht geklappt. Stattdessen bin ich der Grüne Ninja geworden, und das ist ziemlich sicher die bessere Karriere.</p>
+        <p>Meine Kraft ist Energie, also das, was übrig bleibt, wenn man alle Elemente zusammennimmt. Klingt cool, ist auch cool, macht aber müde. Deshalb trainiere ich jeden Tag mit Meister Wu, der gleichzeitig mein Onkel ist. Das macht Diskussionen über Schlafenszeiten nicht einfacher.</p>
+        <p>Meine Familie ist, sagen wir, besonders. Mein Vater hatte eine schwierige Phase, meine Mutter ist eine Legende, und mein Team ist im Grunde meine zweite Familie. Wenn ich nicht trainiere, lese ich Comics, spiele Videospiele mit Jay oder versuche, Coles Kochversuche zu überleben.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Element</span><b>Energie (grün)</b></li>
+        <li><span>Rolle</span><b>Teamleiter</b></li>
+        <li><span>Zuhause</span><b>Das Kloster, meistens</b></li>
+        <li><span>Lehrer</span><b>Meister Wu</b></li>
+        <li><span>Lieblingsessen</span><b>Alles außer Coles Eintopf</b></li>
+        <li><span>Größte Schwäche</span><b>Süßigkeiten</b></li>
+        <li><span>Motto</span><b>Niemals aufgeben.</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block wrap" id="blog">
+    <div class="sec-head"><h2>Blog</h2><p>Gedanken zwischen zwei Missionen.</p></div>
+    <div class="posts">
+      <article class="post">
+        <span class="tag">Training</span>
+        <time datetime="2026-11-24">24. Nov 2026</time>
+        <h3>Warum Meditieren schwerer ist als Kämpfen</h3>
+        <p>Ich kann gegen zehn Gegner gleichzeitig antreten, aber fünf Minuten stillsitzen? Keine Chance.</p>
+        <details>
+          <summary>Weiterlesen</summary>
+          <p>Wu sagt, wahre Stärke kommt aus der Ruhe. Ich sage, wahre Stärke kommt aus einem guten Frühstück. Wir haben uns auf beides geeinigt.</p>
+          <p>Heute hab ich es auf sieben Minuten geschafft, bevor Jay durch die Tür gestolpert ist. Zählt trotzdem. Persönlicher Rekord.</p>
+        </details>
+      </article>
+      <article class="post">
+        <span class="tag">Team</span>
+        <time datetime="2026-11-15">15. Nov 2026</time>
+        <h3>Was es heißt, Teamleiter zu sein</h3>
+        <p>Man denkt, man gibt Befehle. In Wahrheit schlichtet man vor allem Streit darüber, wer den Abwasch macht.</p>
+        <details>
+          <summary>Weiterlesen</summary>
+          <p>Das Wichtigste, was ich gelernt habe: Ein guter Anführer hört zu. Kai hat oft die besten Ideen, wenn er sich mal beruhigt hat. Zane rechnet Dinge aus, bevor wir sie verbocken. Nya hat meistens einfach recht.</p>
+          <p>Und wenn alles schiefgeht, bin ich derjenige, der als Erster wieder aufsteht. Das ist eigentlich der ganze Job.</p>
+        </details>
+      </article>
+      <article class="post">
+        <span class="tag">Privat</span>
+        <time datetime="2026-11-02">2. Nov 2026</time>
+        <h3>Meine Top 5 Comic-Momente</h3>
+        <p>Ja, ich lese immer noch Comics. Nein, das ist nicht kindisch. Ich bin ein Ninja, ich darf das.</p>
+        <details>
+          <summary>Weiterlesen</summary>
+          <p>Ganz oben: jeder Moment, in dem der Held merkt, dass er es nicht allein schaffen muss. Das trifft mich jedes Mal, weil ich weiß, wie sich das anfühlt.</p>
+          <p>Platz zwei: Bösewichte, die am Ende die Seite wechseln. Ich kenne da jemanden in meiner Familie, der ein gutes Beispiel ist.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="training">
+    <div class="sec-head"><h2>Trainingsplan</h2><p>Von Wu abgesegnet. Meistens.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tag</th><th>Uhrzeit</th><th>Training</th><th>Mit</th><th>Intensität</th></tr></thead>
+        <tbody>
+          <tr><td class="day">Montag</td><td class="time">05:30</td><td>Spinjitzu-Grundformen</td><td>Meister Wu</td><td><span class="pill hart">Hart</span></td></tr>
+          <tr><td class="day">Dienstag</td><td class="time">06:00</td><td>Ausdauerlauf ums Kloster</td><td>Cole</td><td><span class="pill mittel">Mittel</span></td></tr>
+          <tr><td class="day">Mittwoch</td><td class="time">05:30</td><td>Energie-Kontrolle</td><td>Meister Wu</td><td><span class="pill hart">Hart</span></td></tr>
+          <tr><td class="day">Donnerstag</td><td class="time">07:00</td><td>Schwertkampf</td><td>Kai</td><td><span class="pill hart">Hart</span></td></tr>
+          <tr><td class="day">Freitag</td><td class="time">06:30</td><td>Taktik und Strategie</td><td>Zane</td><td><span class="pill mittel">Mittel</span></td></tr>
+          <tr><td class="day">Samstag</td><td class="time">09:00</td><td>Teamübung</td><td>Alle</td><td><span class="pill mittel">Mittel</span></td></tr>
+          <tr><td class="day">Sonntag</td><td class="time">10:00</td><td>Meditation und Tee</td><td>Meister Wu</td><td><span class="pill chill">Entspannt</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block wrap" id="team">
+    <div class="sec-head"><h2>Mein Team</h2><p>Die besten Leute, die ich kenne.</p></div>
+    <div class="team">
+      <div class="member"><div class="el" style="background:#ff7a59">F</div><h3>Kai</h3><p>Feuer. Hitzkopf mit großem Herz. Würde für jeden von uns durchs Feuer gehen. Wortwörtlich.</p></div>
+      <div class="member"><div class="el" style="background:#6ec6ff">B</div><h3>Jay</h3><p>Blitz. Erfinder, Witzbold, schnellster Mund im Kloster.</p></div>
+      <div class="member"><div class="el" style="background:#b9a68a">E</div><h3>Cole</h3><p>Erde. Felsenfest, zuverlässig, sollte aber niemals kochen.</p></div>
+      <div class="member"><div class="el" style="background:#dff3ff">Ei</div><h3>Zane</h3><p>Eis. Denkt schneller als wir alle zusammen und hat immer einen Plan.</p></div>
+      <div class="member"><div class="el" style="background:#4aa3df">W</div><h3>Nya</h3><p>Wasser. Mutig, klug und meistens die, die uns rausholt.</p></div>
+      <div class="member"><div class="el" style="background:#f2c14e">M</div><h3>Meister Wu</h3><p>Mein Onkel und Lehrer. Spricht in Rätseln, hat aber immer recht.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="faves-h">
+    <div class="sec-head"><h2 id="faves-h">Lieblingsdinge</h2><p>Falls ihr mir was schenken wollt.</p></div>
+    <div class="faves">
+      <div class="fave"><h3>Snack</h3><p>Schokoriegel<small>Die, die Wu im Schrank versteckt.</small></p></div>
+      <div class="fave"><h3>Hobby</h3><p>Comics lesen<small>Am liebsten Superhelden-Geschichten.</small></p></div>
+      <div class="fave"><h3>Spiel</h3><p>Koop-Games mit Jay<small>Er verliert, sagt aber, er hat gewonnen.</small></p></div>
+      <div class="fave"><h3>Ort</h3><p>Das Klosterdach<small>Bester Ausblick über die Stadt.</small></p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="gaestebuch">
+    <div class="sec-head"><h2>Gästebuch</h2><p>Lasst mir eine Nachricht da. Ich antworte, wenn ich keine Mission habe.</p></div>
+    <div class="gb">
+      <form class="sign" id="gb-form">
+        <label for="gb-name">Dein Name
+          <input id="gb-name" name="name" maxlength="40" required placeholder="z. B. Bürger aus der Stadt">
+        </label>
+        <label for="gb-msg">Nachricht
+          <textarea id="gb-msg" name="msg" maxlength="280" required placeholder="Hi Lloyd, ..."></textarea>
+        </label>
+        <button type="submit">Eintragen</button>
+        <p class="hint">Dein Eintrag wird nur in deinem Browser gespeichert.</p>
+      </form>
+      <ul class="entries" id="gb-list">
+        <li class="entry"><div class="who">Jay <small>gestern</small></div><p>Dein Trainingsplan ist eine Lüge. Du warst Donnerstag beim Nudelstand, ich hab dich gesehen.</p><p class="reply">Lloyd: Das war Ernährungstraining.</p></li>
+        <li class="entry"><div class="who">Nya <small>vor 3 Tagen</small></div><p>Schöne Seite! Aber das Grün könnte noch grüner sein.</p><p class="reply">Lloyd: Geht nicht grüner. Hab's probiert.</p></li>
+        <li class="entry"><div class="who">Meister Wu <small>vor 1 Woche</small></div><p>Ein Ninja, der eine Webseite pflegt, sollte auch seine Meditation pflegen.</p><p class="reply">Lloyd: Ja, Onkel Wu.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Lloyd · Gebaut zwischen zwei Missionen</span>
+    <span class="counter">Besucher: <span id="visits">004.218</span></span>
+    <span>Inoffizielle Fan-Seite</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Energie-Partikel im Hero
+  const c = document.getElementById('energy');
+  const ctx = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, parts = [];
+  function size() {
+    const r = c.getBoundingClientRect();
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = r.width; h = r.height;
+    c.width = w * d; c.height = h * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.round(Math.min(90, w / 12));
+    parts = Array.from({ length: n }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 2.2 + .6,
+      vy: -(Math.random() * .5 + .15),
+      vx: (Math.random() - .5) * .25,
+      gold: Math.random() < .18,
+      a: Math.random() * .6 + .2
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const g = ctx.createRadialGradient(w * .78, h * .55, 0, w * .78, h * .55, Math.max(w, h) * .6);
+    g.addColorStop(0, 'rgba(78,224,143,0.20)');
+    g.addColorStop(1, 'rgba(78,224,143,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (const p of parts) {
+      ctx.beginPath();
+      ctx.fillStyle = p.gold ? `rgba(242,193,78,${p.a})` : `rgba(78,224,143,${p.a})`;
+      ctx.shadowColor = p.gold ? '#f2c14e' : '#4ee08f';
+      ctx.shadowBlur = 8;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (!reduce) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
+      }
+    }
+    ctx.shadowBlur = 0;
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); draw();
+  addEventListener('resize', () => { size(); if (reduce) draw(); });
+
+  // Gästebuch (nur lokal)
+  const KEY = 'lloyd-gaestebuch';
+  const list = document.getElementById('gb-list');
+  const replies = ['Danke! Schau bald wieder vorbei.', 'Haha, Jay hat dich geschickt, oder?', 'Niemals aufgeben!', 'Das sag ich Wu lieber nicht.', 'Cool, danke dir!'];
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  function render(e) {
+    const li = document.createElement('li');
+    li.className = 'entry new';
+    const who = document.createElement('div'); who.className = 'who'; who.textContent = e.name;
+    const sm = document.createElement('small'); sm.textContent = e.when; who.appendChild(sm);
+    const p = document.createElement('p'); p.textContent = e.msg;
+    const r = document.createElement('p'); r.className = 'reply'; r.textContent = 'Lloyd: ' + e.reply;
+    li.append(who, p, r);
+    list.prepend(li);
+  }
+  load().forEach(render);
+  document.getElementById('gb-form').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const name = document.getElementById('gb-name').value.trim();
+    const msg = document.getElementById('gb-msg').value.trim();
+    if (!name || !msg) return;
+    const e = { name, msg, when: 'gerade eben', reply: replies[Math.floor(Math.random() * replies.length)] };
+    const all = load(); all.push(e); save(all);
+    render(e);
+    ev.target.reset();
+  });
+
+  // Retro-Besucherzähler
+  let v = 4218;
+  try { v = (parseInt(localStorage.getItem('lloyd-visits')) || 4217) + 1; localStorage.setItem('lloyd-visits', v); } catch (e) {}
+  document.getElementById('visits').textContent = String(v).padStart(6, '0').replace(/(\d{3})(\d{3})/, '$1.$2');
+})();
+</script>
+
+</body></html>

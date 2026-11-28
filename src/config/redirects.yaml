@@ -62,6 +62,14 @@
 - from: "/r/finderinfos"
   to: "/project/finder/infos"
 
+# License Manager
+- from: "/r/license_manager"
+  to: "https://shadowdara.itch.io/license-manager"
+
+# eli
+- from: "/r/eli"
+  to: "/___public_assets/eli_18_bd_pages/"
+
 #
 #
 ###### Permalinks
