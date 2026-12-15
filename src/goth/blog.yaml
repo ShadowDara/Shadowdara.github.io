@@ -1,8 +1,13 @@
 username: nightshade
 bio: Letters from the graveyard shift.
-avatar: /src/images/26-Dec-15-12-12-48-532.png
+avatar: /src/images/26-Dec-15-12-12-47-58.png
 stressTest: 0
 posts:
+  - date: "2026-12-15T17:50"
+    file: 2.md
+    images:
+    - /src/images/26-Dec-15-05-05-31-42.png
+
   - date: "2026-12-15T15:02"
     file: first-post.md
     images:
