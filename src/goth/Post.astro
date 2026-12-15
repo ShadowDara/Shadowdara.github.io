@@ -2,6 +2,7 @@
 import type { Post } from "../goth/blog";
 import { resolveImage } from "../goth/blog";
 import { Image } from "astro:assets";
+import { marked } from "marked";
 
 interface Props {
   post: Post;
@@ -15,6 +16,7 @@ const when = new Date(post.date).toLocaleString("en-GB", {
   dateStyle: "long",
   timeStyle: "short",
 });
+const textHtml = marked.parse(post.text, { async: false });
 ---
 
 <div class="wrap">
@@ -30,7 +32,7 @@ const when = new Date(post.date).toLocaleString("en-GB", {
         <time datetime={post.date}>{when}</time>
       </div>
     </div>
-    <div class="text">{post.text}</div>
+    <div class="text" set:html={textHtml}></div>
     {
       post.images.length > 0 && (
         <div class="pics">
@@ -94,8 +96,29 @@ const when = new Date(post.date).toLocaleString("en-GB", {
     font-size: 15px;
   }
   .text {
-    white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+  .text :global(p) {
+    margin: 0 0 0.75em;
+  }
+  .text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .text :global(ul),
+  .text :global(ol) {
+    padding-left: 1.4em;
+  }
+  .text :global(blockquote) {
+    margin: 0.75em 0;
+    padding-left: 0.75em;
+    border-left: 3px solid var(--blood);
+  }
+  .text :global(pre),
+  .text :global(code) {
+    font-family: monospace;
+  }
+  .text :global(pre) {
+    overflow-x: auto;
   }
   .pics {
     display: grid;

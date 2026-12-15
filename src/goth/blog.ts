@@ -34,6 +34,12 @@ const imageFiles = import.meta.glob<ImageMetadata>("../images/*", {
   import: "default",
 });
 
+const markdownFiles = import.meta.glob<string>("./posts/*.md", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+
 const shapes: Record<string, string> = {
   moon: '<circle cx="200" cy="150" r="80" fill="#d8d2d6"/><circle cx="235" cy="125" r="75" fill="#14060c"/>',
   cross: '<path d="M185 50h30v60h55v30h-55v120h-30V140h-55v-30h55z" fill="#a3163a"/>',
@@ -63,7 +69,23 @@ export function imageSrc(s: string): string {
   return s;
 }
 
-type RawPost = { date: string; text: string; images?: string[]; tags?: string[] };
+type RawPost = {
+  date: string;
+  text?: string;
+  file?: string;
+  markdown?: string;
+  images?: string[];
+  tags?: string[];
+};
+
+function resolvePostText(post: RawPost): string {
+  const file = post.file ?? post.markdown;
+  if (!file) return post.text ?? "";
+
+  const normalized = file.replace(/^\/?(?:src\/goth\/posts\/)?/, "");
+  const key = `./posts/${normalized}`;
+  return markdownFiles[key] ?? `# Markdown file not found\n\nCould not load \`${file}\`.`;
+}
 
 /** Posts newest first, with stress-test posts and gallery offsets. */
 export function getPosts(): Post[] {
@@ -84,7 +106,13 @@ export function getPosts(): Post[] {
   let start = 0;
   return raw.map((p) => {
     const images = (p.images ?? []).map(resolveImage);
-    const post: Post = { ...p, images, start };
+    const post: Post = {
+      date: p.date,
+      text: resolvePostText(p),
+      tags: p.tags,
+      images,
+      start,
+    };
     start += images.length;
     return post;
   });
