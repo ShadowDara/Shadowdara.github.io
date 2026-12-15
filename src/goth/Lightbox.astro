@@ -1,0 +1,101 @@
+---
+interface Props {
+  images: string[];
+}
+const { images } = Astro.props;
+---
+
+<dialog id="lightbox" data-images={JSON.stringify(images)}>
+  <img alt="" draggable="false" />
+  <button class="close" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous picture">‹</button>
+  <button class="next" aria-label="Next picture">›</button>
+</dialog>
+
+<style>
+  dialog {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border: 0;
+    padding: 0;
+    background: #000;
+    color: var(--text);
+    touch-action: none;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 56px 8px;
+  }
+  button {
+    position: absolute;
+    background: #000;
+    color: var(--text);
+    border: 1px solid var(--blood);
+    font: 28px/1 serif;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+  .close { top: 10px; right: 10px; }
+  .prev { left: 10px; bottom: 10px; }
+  .next { right: 10px; bottom: 10px; }
+</style>
+
+<script>
+  const box = document.getElementById("lightbox") as HTMLDialogElement;
+  const big = box.querySelector("img")!;
+  const all: string[] = JSON.parse(box.dataset.images ?? "[]");
+  let cur = 0;
+
+  function show(i: number) {
+    cur = (i + all.length) % all.length;
+    big.src = all[cur];
+    big.alt = `Picture ${cur + 1} of ${all.length}`;
+  }
+  function open(i: number) {
+    show(i);
+    box.showModal();
+  }
+
+  // Post pictures are created and removed by the virtual scroll,
+  // so listen on the document instead of on each picture.
+  document.addEventListener("click", (e) => {
+    const t = (e.target as Element).closest<HTMLElement>("img[data-index]");
+    if (t) open(+t.dataset.index!);
+  });
+  document.addEventListener("keydown", (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === "Enter" && t.matches?.("img[data-index]")) open(+t.dataset.index!);
+  });
+
+  box.querySelector(".close")!.addEventListener("click", () => box.close());
+  box.querySelector(".prev")!.addEventListener("click", () => show(cur - 1));
+  box.querySelector(".next")!.addEventListener("click", () => show(cur + 1));
+
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+
+  let lastWheel = 0;
+  box.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      if (Date.now() - lastWheel < 300) return;
+      lastWheel = Date.now();
+      show(cur + (e.deltaY + e.deltaX > 0 ? 1 : -1));
+    },
+    { passive: false }
+  );
+
+  let startX: number | null = null;
+  big.onpointerdown = (e) => (startX = e.clientX);
+  big.onpointerup = (e) => {
+    if (startX !== null && Math.abs(e.clientX - startX) > 40) show(cur + (e.clientX < startX ? 1 : -1));
+    startX = null;
+  };
+</script>

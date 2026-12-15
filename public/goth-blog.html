@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Crypt</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--text:#d8d2d6;--mute:#8a808a;--blood:#a3163a;--line:#2c1721}
+*{box-sizing:border-box;margin:0}
+html{overflow-anchor:none}
+body{background:var(--bg);color:var(--text);font:19px/1.55 "EB Garamond",Georgia,serif}
+header,main{max-width:560px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding-top:40px;padding-bottom:32px}
+.arch{width:130px;height:170px;object-fit:cover;border-radius:65px 65px 0 0;border:1px solid var(--blood);padding:5px}
+h1{font:400 48px/1.2 "Pirata One",serif;overflow-wrap:anywhere}
+header p{color:var(--mute)}
+#feed{position:relative}
+.wrap{position:absolute;top:0;left:0;width:100%;padding-bottom:28px}
+article{border:1px solid var(--line);border-top:3px double var(--blood);padding:16px}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.who img{width:38px;height:48px;object-fit:cover;border-radius:19px 19px 0 0}
+.who b{font:400 23px "Pirata One",serif;display:block;line-height:1.1}
+time,.tags{color:var(--mute);font-size:15px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.pics{display:grid;gap:6px;margin-top:12px;grid-template-columns:1fr 1fr}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pics img:only-child{grid-column:1/-1}
+.tags{margin-top:10px;color:#c2586f}
+.pics img{cursor:zoom-in}
+dialog{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:0;background:#000;color:var(--text);touch-action:none}
+dialog img{width:100%;height:100%;object-fit:contain;padding:56px 8px}
+dialog button{position:absolute;background:#000;color:var(--text);border:1px solid var(--blood);font:28px/1 serif;padding:10px 16px;cursor:pointer}
+.close{top:10px;right:10px}.prev{left:10px;bottom:10px}.next{right:10px;bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+  EDIT ONLY THIS BLOCK. It must be valid JSON.
+  date:   "YYYY-MM-DDTHH:MM" (order here does not matter)
+  images: file next to this HTML ("pics/cat.jpg"), a web URL,
+          or "demo:moon", "demo:cross", "demo:rose"
+  stressTest: number of fake old posts to test scrolling (0 = off)
+====================================================== -->
+<script type="application/json" id="data">
+{
+  "username": "nightshade",
+  "bio": "Letters from the graveyard shift.",
+  "avatar": "pic2.jpeg",
+  "stressTest": 0,
+  "posts": [
+    {"date":"2026-12-13T22:10","text":"Full dark, black coffee, no plans.","images":["demo:moon"],"tags":["night"]},
+    {"date":"2026-12-11T18:45","text":"Found a rose that dried perfectly.\nKeeping it forever.","images":["demo:rose","demo:cross"],"tags":["roses","collection"]},
+    {"date":"2026-12-08T09:00","text":"Mornings should be illegal.","images":[]}
+  ]
+}
+</script>
+
+<header id="head"></header>
+<main><div id="feed"></div></main>
+
+<script>
+const $ = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+};
+const feed = document.getElementById("feed");
+
+let data;
+try { data = JSON.parse(document.getElementById("data").textContent); }
+catch (err) { feed.textContent = "Your JSON has a mistake: " + err.message; throw err; }
+
+const shapes = {
+  moon: '<circle cx="200" cy="150" r="80" fill="#d8d2d6"/><circle cx="235" cy="125" r="75" fill="#14060c"/>',
+  cross: '<path d="M185 50h30v60h55v30h-55v120h-30V140h-55v-30h55z" fill="#a3163a"/>',
+  rose: '<path d="M200 160v110" stroke="#56606a" stroke-width="6"/><circle cx="200" cy="120" r="60" fill="#6e0c26"/><path d="M165 120q35-55 70 0q-35 40-55 0q20-25 35 0" fill="none" stroke="#000" stroke-width="7"/>'
+};
+function src(s) {
+  if (!String(s).startsWith("demo:")) return s;
+  return "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#14060c"/>' +
+    (shapes[s.slice(5)] || shapes.moon) + "</svg>");
+}
+function img(source, cls, alt) {
+  const e = $("img", cls);
+  e.src = src(source);
+  e.alt = alt;
+  return e;
+}
+
+// Header
+document.title = data.username;
+document.getElementById("head").append(
+  img(data.avatar, "arch", "Profile picture"),
+  $("h1", "", data.username),
+  $("p", "", data.bio));
+
+// Posts, newest first
+const posts = [...(data.posts || [])];
+const oldest = Math.min(Date.now(), ...posts.map(p => Date.parse(p.date)));
+for (let i = 1; i <= (data.stressTest || 0); i++) {
+  posts.push({
+    date: new Date(oldest - i * 36e5 * 7).toISOString(),
+    text: "Old whisper #" + i,
+    images: i % 3 ? [] : [["demo:moon","demo:cross","demo:rose"][i / 3 % 3]]
+  });
+}
+posts.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+if (!posts.length) feed.textContent = "No posts yet. Add one to the JSON block.";
+
+function build(p) {
+  const wrap = $("div", "wrap"), art = $("article"), who = $("div", "who"), name = $("div");
+  const time = $("time", "", new Date(p.date).toLocaleString("en-GB", {dateStyle:"long", timeStyle:"short"}));
+  name.append($("b", "", data.username), time);
+  who.append(img(data.avatar, "", ""), name);
+  art.append(who, $("div", "text", p.text));
+  if (p.images?.length) {
+    const pics = $("div", "pics");
+    const start = posts.slice(0, posts.indexOf(p)).reduce((sum, q) => sum + (q.images?.length || 0), 0);
+    pics.append(...p.images.map((s, k) => {
+      const e = img(s, "", "Post picture");
+      e.tabIndex = 0;
+      e.onclick = () => { show(start + k); box.showModal(); };
+      e.onkeydown = ev => { if (ev.key === "Enter") e.onclick(); };
+      return e;
+    }));
+    art.append(pics);
+  }
+  if (p.tags?.length) art.append($("div", "tags", p.tags.map(t => "#" + t).join("  ")));
+  wrap.append(art);
+  return wrap;
+}
+
+// Large view: pages through all pictures of all posts
+const all = posts.flatMap(p => p.images || []);
+const box = $("dialog"), big = $("img");
+let cur = 0;
+function show(i) {
+  cur = (i + all.length) % all.length;
+  big.src = src(all[cur]);
+  big.alt = "Picture " + (cur + 1) + " of " + all.length;
+}
+function button(cls, label, name, action) {
+  const b = $("button", cls, label);
+  b.ariaLabel = name;
+  b.onclick = action;
+  return b;
+}
+box.append(big,
+  button("close", "×", "Close", () => box.close()),
+  button("prev", "‹", "Previous picture", () => show(cur - 1)),
+  button("next", "›", "Next picture", () => show(cur + 1)));
+document.body.append(box);
+box.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") show(cur - 1);
+  if (e.key === "ArrowRight") show(cur + 1);
+});
+let lastWheel = 0, startX = null;
+box.addEventListener("wheel", e => {
+  e.preventDefault();
+  if (Date.now() - lastWheel < 300) return;
+  lastWheel = Date.now();
+  show(cur + (e.deltaY + e.deltaX > 0 ? 1 : -1));
+}, {passive:false});
+big.draggable = false;
+big.onpointerdown = e => startX = e.clientX;
+big.onpointerup = e => {
+  if (startX !== null && Math.abs(e.clientX - startX) > 40) show(cur + (e.clientX < startX ? 1 : -1));
+  startX = null;
+};
+
+// Virtual scroll: only posts near the screen exist in the page
+const n = posts.length;
+const heights = new Array(n).fill(260);
+const offs = new Array(n + 1).fill(0);
+const live = new Map();
+const feedY = () => feed.getBoundingClientRect().top + scrollY;
+
+function layout() {
+  for (let i = 0; i < n; i++) offs[i + 1] = offs[i] + heights[i];
+  feed.style.height = offs[n] + "px";
+  live.forEach((el, i) => el.style.transform = `translateY(${offs[i]}px)`);
+}
+function indexAt(y) {
+  let lo = 0, hi = n - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (offs[mid + 1] < y) lo = mid + 1; else hi = mid;
+  }
+  return lo;
+}
+function render() {
+  if (!n) return;
+  const y = scrollY - feedY();
+  const first = indexAt(y - 800), last = indexAt(y + innerHeight + 800);
+  live.forEach((el, i) => {
+    if (i < first || i > last) { sizes.unobserve(el); el.remove(); live.delete(i); }
+  });
+  for (let i = first; i <= last; i++) {
+    if (live.has(i)) continue;
+    const el = build(posts[i]);
+    el.dataset.i = i;
+    el.style.transform = `translateY(${offs[i]}px)`;
+    feed.append(el);
+    live.set(i, el);
+    sizes.observe(el);
+  }
+}
+
+// Measure real heights and keep the view steady
+const sizes = new ResizeObserver(entries => requestAnimationFrame(() => {
+  const y = scrollY - feedY();
+  let shift = 0, changed = false;
+  for (const {target} of entries) {
+    if (!target.isConnected) continue;
+    const i = +target.dataset.i, h = target.offsetHeight;
+    if (h === heights[i]) continue;
+    if (offs[i] + heights[i] < y) shift += h - heights[i];
+    heights[i] = h;
+    changed = true;
+  }
+  if (!changed) return;
+  layout();
+  if (shift) scrollBy(0, shift);
+  render();
+}));
+
+let waiting = false;
+function schedule() {
+  if (waiting) return;
+  waiting = true;
+  requestAnimationFrame(() => { waiting = false; render(); });
+}
+addEventListener("scroll", schedule, {passive:true});
+addEventListener("resize", schedule);
+if (n) { layout(); render(); }
+</script>
+</body>
+</html>

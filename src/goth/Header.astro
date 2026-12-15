@@ -1,0 +1,40 @@
+---
+import { imageSrc } from "../goth/blog";
+
+interface Props {
+  username: string;
+  bio: string;
+  avatar: string;
+}
+const { username, bio, avatar } = Astro.props;
+---
+
+<header>
+  <img class="arch" src={imageSrc(avatar)} alt="Profile picture" />
+  <h1>{username}</h1>
+  <p>{bio}</p>
+</header>
+
+<style>
+  header {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 40px 16px 32px;
+    text-align: center;
+  }
+  .arch {
+    width: 130px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 65px 65px 0 0;
+    border: 1px solid var(--blood);
+    padding: 5px;
+  }
+  h1 {
+    font: 400 48px/1.2 "Pirata One", serif;
+    overflow-wrap: anywhere;
+  }
+  p {
+    color: var(--mute);
+  }
+</style>

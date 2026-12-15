@@ -1,0 +1,124 @@
+---
+import Post from "./Post.astro";
+import type { Post as PostData } from "../goth/blog";
+
+interface Props {
+  posts: PostData[];
+  username: string;
+  avatar: string;
+}
+const { posts, username, avatar } = Astro.props;
+---
+
+<!--
+  Every post is rendered by Post.astro at build time into an inert <template>.
+  The script below clones only the posts near the screen into the page.
+-->
+<div id="feed">
+  {posts.length === 0 && "No posts yet. Add one to src/data/blog.json."}
+  {
+    posts.map((post) => (
+      <template>
+        <Post post={post} username={username} avatar={avatar} />
+      </template>
+    ))
+  }
+</div>
+
+<style>
+  #feed {
+    position: relative;
+  }
+</style>
+
+<script>
+  const feed = document.getElementById("feed")!;
+  const templates = [...feed.querySelectorAll<HTMLTemplateElement>(":scope > template")];
+  const n = templates.length;
+
+  const heights: number[] = new Array(n).fill(260);
+  const offs: number[] = new Array(n + 1).fill(0);
+  const live = new Map<number, HTMLElement>();
+  const feedY = () => feed.getBoundingClientRect().top + scrollY;
+
+  function layout() {
+    for (let i = 0; i < n; i++) offs[i + 1] = offs[i] + heights[i];
+    feed.style.height = offs[n] + "px";
+    live.forEach((el, i) => (el.style.transform = `translateY(${offs[i]}px)`));
+  }
+
+  function indexAt(y: number) {
+    let lo = 0,
+      hi = n - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (offs[mid + 1] < y) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function render() {
+    if (!n) return;
+    const y = scrollY - feedY();
+    const first = indexAt(y - 800),
+      last = indexAt(y + innerHeight + 800);
+
+    live.forEach((el, i) => {
+      if (i < first || i > last) {
+        sizes.unobserve(el);
+        el.remove();
+        live.delete(i);
+      }
+    });
+
+    for (let i = first; i <= last; i++) {
+      if (live.has(i)) continue;
+      const el = templates[i].content.firstElementChild!.cloneNode(true) as HTMLElement;
+      el.dataset.i = String(i);
+      el.style.transform = `translateY(${offs[i]}px)`;
+      feed.append(el);
+      live.set(i, el);
+      sizes.observe(el);
+    }
+  }
+
+  // Measure real heights and keep the view steady
+  const sizes = new ResizeObserver((entries) =>
+    requestAnimationFrame(() => {
+      const y = scrollY - feedY();
+      let shift = 0,
+        changed = false;
+      for (const { target } of entries) {
+        if (!target.isConnected) continue;
+        const el = target as HTMLElement;
+        const i = +el.dataset.i!,
+          h = el.offsetHeight;
+        if (h === heights[i]) continue;
+        if (offs[i] + heights[i] < y) shift += h - heights[i];
+        heights[i] = h;
+        changed = true;
+      }
+      if (!changed) return;
+      layout();
+      if (shift) scrollBy(0, shift);
+      render();
+    })
+  );
+
+  let waiting = false;
+  function schedule() {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => {
+      waiting = false;
+      render();
+    });
+  }
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  if (n) {
+    layout();
+    render();
+  }
+</script>

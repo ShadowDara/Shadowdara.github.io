@@ -59,6 +59,14 @@ export default defineConfig({
     customizeRedirects(redirects),
     pagefind(),
     mdx(),
+    (await import("@playform/compress")).default({
+      CSS: true,
+      HTML: true,
+      Image: true,
+      JavaScript: true,
+      JSON: true,
+      SVG: true,
+    }),
   ],
 
   site: "https://shadowdara.github.io",

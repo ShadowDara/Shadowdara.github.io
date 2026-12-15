@@ -1,0 +1,104 @@
+---
+import type { Post } from "../goth/blog";
+import { imageSrc } from "../goth/blog";
+
+interface Props {
+  post: Post;
+  username: string;
+  avatar: string;
+}
+const { post, username, avatar } = Astro.props;
+
+const when = new Date(post.date).toLocaleString("en-GB", {
+  dateStyle: "long",
+  timeStyle: "short",
+});
+---
+
+<div class="wrap">
+  <article>
+    <div class="who">
+      <img src={imageSrc(avatar)} alt="" />
+      <div>
+        <b>{username}</b>
+        <time datetime={post.date}>{when}</time>
+      </div>
+    </div>
+    <div class="text">{post.text}</div>
+    {
+      post.images.length > 0 && (
+        <div class="pics">
+          {post.images.map((src, k) => (
+            <img src={src} alt="Post picture" tabindex="0" data-index={post.start + k} />
+          ))}
+        </div>
+      )
+    }
+    {
+      post.tags && post.tags.length > 0 && (
+        <div class="tags">{post.tags.map((t) => "#" + t).join("  ")}</div>
+      )
+    }
+  </article>
+</div>
+
+<style>
+  .wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-bottom: 28px;
+  }
+  article {
+    border: 1px solid var(--line);
+    border-top: 3px double var(--blood);
+    padding: 16px;
+  }
+  .who {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .who img {
+    width: 38px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 19px 19px 0 0;
+  }
+  .who b {
+    font: 400 23px "Pirata One", serif;
+    display: block;
+    line-height: 1.1;
+  }
+  time {
+    color: var(--mute);
+    font-size: 15px;
+  }
+  .text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .pics {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pics img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+  }
+  .pics img:only-child {
+    grid-column: 1 / -1;
+  }
+  .tags {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #c2586f;
+  }
+</style>

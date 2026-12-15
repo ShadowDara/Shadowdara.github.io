@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --text: #d8d2d6;
+  --mute: #8a808a;
+  --blood: #a3163a;
+  --line: #2c1721;
+}
+* { box-sizing: border-box; margin: 0; }
+html { overflow-anchor: none; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 19px/1.55 "EB Garamond", Georgia, serif;
+}

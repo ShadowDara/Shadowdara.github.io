@@ -16,6 +16,7 @@
     "@astrojs/rss": "^4.0.11",
     "@astrojs/sitemap": "^3.4.0",
     "@iconmind/icons": "^0.8.1",
+    "@playform/compress": "^0.2.6",
     "@tailwindcss/vite": "^4.1.7",
     "@vitejs/devtools": "^0.7.5",
     "astro": "^7.3.3",

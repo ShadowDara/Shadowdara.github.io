@@ -1,0 +1,26 @@
+---
+import Base from "../goth/Base.astro";
+import Header from "../goth/Header.astro";
+import Feed from "../goth/Feed.astro";
+import Lightbox from "../goth/Lightbox.astro";
+import { profile, getPosts } from "../goth/blog";
+
+const posts = getPosts();
+const gallery = posts.flatMap((p) => p.images);
+---
+
+<Base title={profile.username}>
+  <Header username={profile.username} bio={profile.bio} avatar={profile.avatar} />
+  <main>
+    <Feed posts={posts} username={profile.username} avatar={profile.avatar} />
+  </main>
+  <Lightbox images={gallery} />
+</Base>
+
+<style>
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+</style>
