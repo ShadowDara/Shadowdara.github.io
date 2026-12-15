@@ -4,6 +4,11 @@ avatar: /src/images/26-Dec-15-12-12-48-532.png
 stressTest: 0
 posts:
   - date: "2026-12-15T15:02"
+    text: "Guys, i found that picture, can you believe that this was me in May 2025"
+    images:
+    - /src/images/25-May-02-06-06-23-3ee0.png
+
+  - date: "2026-12-15T15:02"
     text: "i hate it beeing tired"
     
   - date: "2026-12-15T14:37"
