@@ -13,3 +13,9 @@ body {
   color: var(--text);
   font: 19px/1.55 "EB Garamond", Georgia, serif;
 }
+
+@media (min-width: 749px) {
+  body {
+    font-size: 21px;
+  }
+}
