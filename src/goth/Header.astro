@@ -1,5 +1,6 @@
 ---
-import { imageSrc } from "../goth/blog";
+import { resolveImage } from "../goth/blog";
+import { Image } from "astro:assets";
 
 interface Props {
   username: string;
@@ -7,10 +8,15 @@ interface Props {
   avatar: string;
 }
 const { username, bio, avatar } = Astro.props;
+const avatarSource = resolveImage(avatar);
 ---
 
 <header>
-  <img class="arch" src={imageSrc(avatar)} alt="Profile picture" />
+  {typeof avatarSource === "string" ? (
+    <img class="arch" src={avatarSource} alt="Profile picture" />
+  ) : (
+    <Image class="arch" src={avatarSource} alt="Profile picture" width={260} height={340} format="webp" />
+  )}
   <h1>{username}</h1>
   <p>{bio}</p>
 </header>

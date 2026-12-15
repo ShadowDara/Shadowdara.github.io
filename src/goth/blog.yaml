@@ -1,0 +1,15 @@
+username: nightshade
+bio: Letters from the graveyard shift.
+avatar: /src/images/26-Dec-15-12-12-48-532.png
+stressTest: 0
+posts:
+  - date: "2026-12-15T15:02"
+    text: "i hate it beeing tired"
+    
+  - date: "2026-12-15T14:37"
+    text: "Hey, guys, this me new blog, here some pictures of me ;)\nAbout me, i like clothes drawing and tech!"
+    images:
+     - /src/images/26-Dec-15-12-12-48-53.png
+     - /src/images/26-Dec-15-12-12-54-10.png
+     #- /src/images/26-Dec-15-12-12-52-23.png
+     #- /src/images/26-Dec-15-12-12-52-27.png

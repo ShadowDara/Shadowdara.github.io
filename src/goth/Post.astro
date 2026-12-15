@@ -1,6 +1,7 @@
 ---
 import type { Post } from "../goth/blog";
-import { imageSrc } from "../goth/blog";
+import { resolveImage } from "../goth/blog";
+import { Image } from "astro:assets";
 
 interface Props {
   post: Post;
@@ -8,6 +9,7 @@ interface Props {
   avatar: string;
 }
 const { post, username, avatar } = Astro.props;
+const avatarSource = resolveImage(avatar);
 
 const when = new Date(post.date).toLocaleString("en-GB", {
   dateStyle: "long",
@@ -18,7 +20,11 @@ const when = new Date(post.date).toLocaleString("en-GB", {
 <div class="wrap">
   <article>
     <div class="who">
-      <img src={imageSrc(avatar)} alt="" />
+      {typeof avatarSource === "string" ? (
+        <img src={avatarSource} alt="" />
+      ) : (
+        <Image src={avatarSource} alt="" width={76} height={96} format="webp" />
+      )}
       <div>
         <b>{username}</b>
         <time datetime={post.date}>{when}</time>
@@ -29,7 +35,18 @@ const when = new Date(post.date).toLocaleString("en-GB", {
       post.images.length > 0 && (
         <div class="pics">
           {post.images.map((src, k) => (
-            <img src={src} alt="Post picture" tabindex="0" data-index={post.start + k} />
+            typeof src === "string" ? (
+              <img src={src} alt="Post picture" tabindex="0" data-index={post.start + k} />
+            ) : (
+              <Image
+                src={src}
+                alt="Post picture"
+                tabindex="0"
+                data-index={post.start + k}
+                width={800}
+                format="webp"
+              />
+            )
           ))}
         </div>
       )
@@ -88,8 +105,8 @@ const when = new Date(post.date).toLocaleString("en-GB", {
   }
   .pics img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     display: block;
     cursor: zoom-in;
   }

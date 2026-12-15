@@ -3,10 +3,10 @@ import Base from "../goth/Base.astro";
 import Header from "../goth/Header.astro";
 import Feed from "../goth/Feed.astro";
 import Lightbox from "../goth/Lightbox.astro";
-import { profile, getPosts } from "../goth/blog";
+import { profile, getPosts, getGallerySources } from "../goth/blog";
 
 const posts = getPosts();
-const gallery = posts.flatMap((p) => p.images);
+const gallery = await getGallerySources(posts);
 ---
 
 <Base title={profile.username}>
