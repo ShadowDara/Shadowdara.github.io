@@ -50,13 +50,25 @@ function renderList() {
     const at = words.length ? text.toLowerCase().indexOf(words[0]) : -1;
     if (at >= 0) button.append(el("span", "…" + text.slice(Math.max(0, at - 40), at + 80) + "…"));
     highlight(button, words);
-    button.onclick = () => open(c);
+    button.onclick = () => show(c);
     const li = el("li");
     li.append(button);
     return li;
   }));
   status.textContent = `${hits.length} von ${chats.length} Chats`;
 }
+
+const mobile = matchMedia("(max-width: 700px)");
+
+// Auf dem Handy wechselt die Ansicht; die Zurück-Geste führt wieder zur Liste.
+function show(chat: Chat) {
+  if (mobile.matches && !document.body.classList.contains("reading")) {
+    history.pushState({ reading: true }, "");
+    document.body.classList.add("reading");
+  }
+  open(chat);
+}
+window.onpopstate = () => document.body.classList.toggle("reading", !!history.state?.reading);
 
 function open(chat: Chat) {
   current = chat.id;
@@ -65,6 +77,7 @@ function open(chat: Chat) {
     if (!confirm(`„${chat.title}“ aus dem Archiv löschen?`)) return;
     await del(chat.id, store);
     current = "";
+    if (history.state?.reading) history.back();
     view.innerHTML = emptyView;
     await load();
   };
@@ -74,7 +87,9 @@ function open(chat: Chat) {
     section.innerHTML = render(m.text);
     return section;
   });
-  view.replaceChildren(el("h2", chat.title), remove, ...messages);
+  const back = el("button", "Zurück zur Liste", "back");
+  back.onclick = () => history.back();
+  view.replaceChildren(back, el("h2", chat.title), remove, ...messages);
   highlight(view, terms());
   view.scrollTop = 0;
   view.querySelector("mark")?.scrollIntoView({ block: "center" });
@@ -120,7 +135,7 @@ $("#paste-save").onclick = async () => {
   $<HTMLDetailsElement>("#pastebox").open = false;
   search.value = "";
   await load();
-  open(found[0]);
+  show(found[0]);
 };
 
 input.onchange = async () => {

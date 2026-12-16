@@ -1,6 +1,34 @@
 # My Projects
 
 projects:
+  - title: "Chat Archive"
+    url: "/chatty"
+    description: "Importiert ChatGPT-Exporte und lässt Chats lokal, durchsucht und privat im Browser verwalten."
+    cat: "mini"
+    showcase: true
+    color: "#7F77DD"
+    textColor: "#3C3489"
+    bgLight: "#EEEDFE"
+
+  - title: "License Manager"
+    url: "/r/license_manager"
+    description: "Verwaltet Projektlizenzen und hilft beim Erstellen konsistenter Lizenzinformationen."
+    status: "coming-soon"
+    
+    showcase: true
+    color: "#378ADD"
+    textColor: "#0C447C"
+    bgLight: "#E6F1FB"
+
+  - title: "Scriptviewer"
+    url: "https://github.com/ShadowDara/Shadowdara.github.io/tree/main/MiniProjects/Scriptviewer"
+    description: "Eine kleine HTML-Seite zum Anzeigen und Einfügen von Skripttext."
+    cat: "mini"
+    showcase: true
+    color: "#7F77DD"
+    textColor: "#3C3489"
+    bgLight: "#EEEDFE"
+
   - title: "Zug fahren"
     url: "https://zug-fahren-tmp.vercal.app"
     description: "a little picture gallery website with some aesthetics"

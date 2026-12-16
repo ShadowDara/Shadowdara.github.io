@@ -26,7 +26,7 @@ function fromConversation(c: any): Chat | null {
   }
   if (!messages.length) return null;
   return {
-    id: c.conversation_id ?? c.id ?? crypto.randomUUID(),
+    id: c.conversation_id ?? c.id ?? Date.now().toString(36) + Math.random().toString(36).slice(2),
     title: c.title || "Ohne Titel",
     date: (c.create_time ?? 0) * 1000,
     messages,
@@ -56,7 +56,7 @@ export function parsePaste(raw: string, title: string): Chat[] {
   }
   if (!messages.length) return [];
   const first = messages[0].text.split("\n")[0].replace(/^#+ /, "").slice(0, 60);
-  return [{ id: "paste:" + crypto.randomUUID(), title: title.trim() || first, date: Date.now(), messages }];
+  return [{ id: "paste:" + Date.now().toString(36) + Math.random().toString(36).slice(2), title: title.trim() || first, date: Date.now(), messages }];
 }
 
 export async function parseFile(file: File): Promise<Chat[]> {

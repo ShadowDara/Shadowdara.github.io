@@ -7,6 +7,13 @@ import Downloads from "../components/mainpage/Downloads.astro";
 import Settings from "../components/mainpage/Settings.astro";
 import Skills from "../components/mainpage/Skills.astro";
 import { p, b } from "../consts";
+import { getCollection } from "astro:content";
+import FormattedDate from "../components/FormattedDate.astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.tags?.includes("hidden"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
 ---
 
 <Layout title={p.SITE_TITLE} description={p.SITE_DESCRIPTION}>
@@ -59,18 +66,25 @@ import { p, b } from "../consts";
       <!-- </div>
             </div> -->
 
-      <!-- Last Updated -->
-      <!-- <div class="d4r-box">
-                <p class="text-center italic text-(--link-box-color)">
-                    Last Updated: 07.06.2025
+      <!-- Latest content -->
+      {posts.length > 0 && (
+        <div class="d4r-box">
+          <h1 class="text-center">Latest Blog Posts</h1>
+          <div class="latest-posts">
+            {posts.map((post) => (
+              <a href={`${b}/blog/${post.id}/`}>
+                <h2>{post.data.title}</h2>
+                <p>
+                  <FormattedDate date={post.data.updatedDate ?? post.data.pubDate} />
                 </p>
-            </div> -->
-
-      <!-- <div class="d4r-box">
-                <p class="text-center italic text-(--link-box-color)">
-                    Page is Currently beeing Updated!
-                </p>
-            </div> -->
+              </a>
+            ))}
+          </div>
+          <h2 class="text-center">
+            <a href={`${b}/blog/`}>All Posts</a>
+          </h2>
+        </div>
+      )}
     </div>
 
     <!-- Column 2 -->
@@ -117,6 +131,28 @@ import { p, b } from "../consts";
 <style>
   .aaaaaa {
     width: 35%;
+  }
+
+  .latest-posts {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .latest-posts a {
+    display: block;
+    padding: 0.8rem 1rem;
+    border-radius: 18px;
+    background: var(--project-box-color);
+  }
+
+  .latest-posts h2 {
+    margin: 0;
+    color: var(--project-h2-color);
+  }
+
+  .latest-posts p {
+    margin: 0.25rem 0 0;
+    color: var(--project-p-color);
   }
 
   @media (max-width: 748px) {

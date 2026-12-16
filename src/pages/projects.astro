@@ -3,13 +3,9 @@ import Layout from "../layouts/Layout.astro";
 import { p, b } from "../consts";
 import "./../styles/pages.css";
 
-import { getProjects } from "../lib/projects";
+import { getProjects, sortProjects } from "../lib/projects";
 
-const projects = getProjects()
-  .sort((a, b) =>
-    new Date(b.lastUpdated ?? Date.now()) -
-    new Date(a.lastUpdated ?? Date.now())
-  );
+const projects = sortProjects(getProjects());
 ---
 
 <Layout title={p.SITE_TITLE} description={p.SITE_DESCRIPTION}>
@@ -30,11 +26,21 @@ const projects = getProjects()
           projects.map((p) => (
             <div class="project">
               <h2 class="text-center">
-                <a href={p.url} target="_blank">
-                  {p.title}
-                </a>
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.title}
+                  </a>
+                ) : (
+                  p.title
+                )}
               </h2>
               <p class="text-center">{p.description}</p>
+              {p.status === "coming-soon" && (
+                <span class="status">Coming soon</span>
+              )}
+              {p.cat === "mini" && (
+                <span class="status mini">Mini-Projekt</span>
+              )}
             </div>
           ))
         }
@@ -103,6 +109,22 @@ const projects = getProjects()
 
   .project a:hover {
     text-decoration: underline;
+  }
+
+  .status {
+    display: inline-block;
+    margin: 0.75rem 0.25rem 0;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    background: #853aff;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  .status.mini {
+    background: #2e2e2e;
+    color: #ff8afd;
   }
 
   .project::before {

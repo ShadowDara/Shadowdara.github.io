@@ -2,23 +2,33 @@
 import "/src/styles/global.css";
 import "/src/styles/links.css";
 
-import { getProjects } from "../../lib/projects.ts";
+import { getProjects, sortProjects } from "../../lib/projects.ts";
 
-const projects = getProjects()
-    .filter((p) => p.showcase)
-    .sort(
-        (a, b) =>
-            new Date(b.lastUpdated ?? Date.now()) -
-            new Date(a.lastUpdated ?? Date.now()),
-    );
+const projects = sortProjects(getProjects().filter((p) => p.showcase))
+    .sort((a, b) => {
+        if (a.status === "coming-soon" && b.status !== "coming-soon") return -1;
+        if (b.status === "coming-soon" && a.status !== "coming-soon") return 1;
+        if (a.cat === "mini" && b.cat !== "mini") return -1;
+        if (b.cat === "mini" && a.cat !== "mini") return 1;
+        return 0;
+    })
+    .slice(0, 6);
 ---
 
 <!-- The Projects which will be dsiplayed on the Startpage --><!-- List of my Recent Projects -->{
     projects.map((p) => (
         <div class="project">
-            <h2 class="text-center"><a href={p.url} target="_blank">{p.title}</a></h2>
+            <h2 class="text-center">
+                {p.url ? (
+                    <a href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a>
+                ) : (
+                    p.title
+                )}
+            </h2>
 
             <p>{p.description}</p>
+            {p.status === "coming-soon" && <span class="status">Coming soon</span>}
+            {p.cat === "mini" && <span class="status mini">Mini-Projekt</span>}
         </div>
     ))
 }
@@ -40,6 +50,23 @@ const projects = getProjects()
     .project p {
         color: var(--project-p-color);
         font-weight: bold;
+    }
+
+    .status {
+        display: inline-block;
+        margin-top: 0.6rem;
+        margin-right: 0.35rem;
+        padding: 0.25rem 0.55rem;
+        border-radius: 999px;
+        background: #853aff;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .status.mini {
+        background: #2e2e2e;
+        color: #ff8afd;
     }
 
     .project a {

@@ -6,3 +6,11 @@ export function getProjects() {
   const data = yaml.load(file);
   return data.projects;
 }
+
+export function sortProjects(projects: any[]) {
+  return [...projects].sort((a, b) => {
+    const aDate = new Date(a.lastUpdated ?? a.dateCreated ?? 0).valueOf();
+    const bDate = new Date(b.lastUpdated ?? b.dateCreated ?? 0).valueOf();
+    return bDate - aDate;
+  });
+}
