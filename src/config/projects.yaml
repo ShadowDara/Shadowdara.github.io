@@ -3,7 +3,7 @@
 projects:
   - title: "Chat Archive"
     url: "/chatty"
-    description: "Importiert ChatGPT-Exporte und lässt Chats lokal, durchsucht und privat im Browser verwalten."
+    description: "Imports ChatGPT exports and keeps chats searchable and private in the browser."
     cat: "mini"
     showcase: true
     color: "#7F77DD"
@@ -12,7 +12,7 @@ projects:
 
   - title: "License Manager"
     url: "/r/license_manager"
-    description: "Verwaltet Projektlizenzen und hilft beim Erstellen konsistenter Lizenzinformationen."
+    description: "Manages project licenses and helps create consistent license information."
     status: "coming-soon"
     
     showcase: true
@@ -22,7 +22,7 @@ projects:
 
   - title: "Scriptviewer"
     url: "https://github.com/ShadowDara/Shadowdara.github.io/tree/main/MiniProjects/Scriptviewer"
-    description: "Eine kleine HTML-Seite zum Anzeigen und Einfügen von Skripttext."
+    description: "A small HTML page for displaying and inserting script text."
     cat: "mini"
     showcase: true
     color: "#7F77DD"
@@ -48,7 +48,7 @@ projects:
     url: "/r/a"
     dateCreated: "2026-05-05"
     lastUpdated: null
-    description: "er errät jeden Ninjago Character an den du denkst!"
+    description: "It guesses every Ninjago character you are thinking of!"
     cat: "tool"
     color: "#fffb1b"
     textColor: "#3C3489"
@@ -144,7 +144,7 @@ projects:
   - title: "NotenPunkteUmrechner"
     dateCreated: "2025-11-05"
     lastUpdated: "2026-02-21"
-    description: "Convertiert Notenpunkte zu Noten und in die andere Richtung."
+    description: "Converts grade points to grades and in the opposite direction."
     cat: "tool"
     color: "#7F77DD"
     textColor: "#3C3489"

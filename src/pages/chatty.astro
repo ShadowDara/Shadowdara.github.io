@@ -2,31 +2,31 @@
 import "katex/dist/katex.min.css";
 import "../styles/app.css";
 ---
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chat-Archiv</title>
+    <title>Chat Archive</title>
   </head>
   <body>
     <aside>
-      <h1>Chat-Archiv</h1>
+      <h1>Chat Archive</h1>
       <label class="upload">
-        Chats importieren
+        Import chats
         <input id="file" type="file" multiple accept=".zip,.json,.md,.txt" />
       </label>
       <details id="pastebox">
-        <summary>Text einfügen</summary>
-        <input id="paste-title" placeholder="Titel (optional)" aria-label="Titel" />
-        <textarea id="paste" rows="6" placeholder="Chat oder Antwort hier einfügen" aria-label="Chat-Text"></textarea>
-        <button id="paste-save" type="button">Speichern</button>
+        <summary>Paste text</summary>
+        <input id="paste-title" placeholder="Title (optional)" aria-label="Title" />
+        <textarea id="paste" rows="6" placeholder="Paste a chat or response here" aria-label="Chat text"></textarea>
+        <button id="paste-save" type="button">Save</button>
       </details>
-      <input id="search" type="search" placeholder="Alle Chats durchsuchen" aria-label="Alle Chats durchsuchen" />
+      <input id="search" type="search" placeholder="Search all chats" aria-label="Search all chats" />
       <p id="status" role="status"></p>
       <ul id="list"></ul>
     </aside>
     <main id="view">
-      <p class="empty">Zieh deinen ChatGPT-Export (ZIP oder JSON) oder eine Markdown-Datei hierher. Alles bleibt in diesem Browser.</p>
+      <p class="empty">Drop your ChatGPT export (ZIP or JSON) or a Markdown file here. Everything stays in this browser.</p>
     </main>
     <script>import "../lib/app.ts";</script>
   </body>

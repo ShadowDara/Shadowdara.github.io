@@ -45,7 +45,7 @@ function renderList() {
   list.replaceChildren(...hits.map((c) => {
     const button = el("button", "", c.id === current ? "active" : "");
     button.append(el("strong", c.title));
-    if (c.date) button.append(el("time", new Date(c.date).toLocaleDateString("de-DE")));
+    if (c.date) button.append(el("time", new Date(c.date).toLocaleDateString("en-US")));
     const text = c.messages.map((m) => m.text).join(" ");
     const at = words.length ? text.toLowerCase().indexOf(words[0]) : -1;
     if (at >= 0) button.append(el("span", "…" + text.slice(Math.max(0, at - 40), at + 80) + "…"));
@@ -55,7 +55,7 @@ function renderList() {
     li.append(button);
     return li;
   }));
-  status.textContent = `${hits.length} von ${chats.length} Chats`;
+  status.textContent = `${hits.length} of ${chats.length} chats`;
 }
 
 const mobile = matchMedia("(max-width: 700px)");
@@ -72,9 +72,9 @@ window.onpopstate = () => document.body.classList.toggle("reading", !!history.st
 
 function open(chat: Chat) {
   current = chat.id;
-  const remove = el("button", "Chat löschen", "delete");
+  const remove = el("button", "Delete chat", "delete");
   remove.onclick = async () => {
-    if (!confirm(`„${chat.title}“ aus dem Archiv löschen?`)) return;
+    if (!confirm(`Delete "${chat.title}" from the archive?`)) return;
     await del(chat.id, store);
     current = "";
     if (history.state?.reading) history.back();
@@ -83,11 +83,11 @@ function open(chat: Chat) {
   };
   const messages = chat.messages.map((m) => {
     const section = el("section", "", m.role);
-    section.setAttribute("aria-label", m.role === "user" ? "Du" : "ChatGPT");
+    section.setAttribute("aria-label", m.role === "user" ? "You" : "ChatGPT");
     section.innerHTML = render(m.text);
     return section;
   });
-  const back = el("button", "Zurück zur Liste", "back");
+  const back = el("button", "Back to the list", "back");
   back.onclick = () => history.back();
   view.replaceChildren(back, el("h2", chat.title), remove, ...messages);
   highlight(view, terms());
@@ -107,7 +107,7 @@ async function load() {
 async function importFiles(files: FileList) {
   const errors: string[] = [];
   for (const file of files) {
-    status.textContent = `Importiere ${file.name} …`;
+    status.textContent = `Importing ${file.name} …`;
     try {
       for (const chat of await parseFile(file)) await set(chat.id, chat, store);
     } catch (e) {
@@ -115,20 +115,20 @@ async function importFiles(files: FileList) {
     }
   }
   await load();
-  if (errors.length) status.textContent = "Nicht importiert: " + errors.join("; ");
+  if (errors.length) status.textContent = "Not imported: " + errors.join("; ");
 }
 
 const paste = $<HTMLTextAreaElement>("#paste"), pasteTitle = $<HTMLInputElement>("#paste-title");
 $("#paste-save").onclick = async () => {
   const found = parsePaste(paste.value, pasteTitle.value);
   if (!found.length) {
-    status.textContent = "Füge zuerst Text in das Feld ein.";
+    status.textContent = "Paste text into the field first.";
     return;
   }
   try {
     for (const chat of found) await set(chat.id, chat, store);
   } catch {
-    status.textContent = "Speichern fehlgeschlagen. Dein Text steht noch im Feld.";
+    status.textContent = "Saving failed. Your text is still in the field.";
     return;
   }
   paste.value = pasteTitle.value = "";
@@ -157,5 +157,5 @@ search.oninput = () => {
   }, 200);
 };
 
-load().catch(() => (status.textContent = "Der Browserspeicher ist nicht verfügbar."));
+load().catch(() => (status.textContent = "Browser storage is unavailable."));
 navigator.storage?.persist?.();
