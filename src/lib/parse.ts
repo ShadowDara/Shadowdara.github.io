@@ -33,8 +33,18 @@ function fromConversation(c: any): Chat | null {
   };
 }
 
+// Prüft Einträge aus einem Backup, damit eine kaputte Datei das Archiv nicht lahmlegt.
+const isChat = (c: any): c is Chat =>
+  typeof c?.id === "string" && typeof c.title === "string" && typeof c.date === "number" &&
+  Array.isArray(c.messages) &&
+  c.messages.every((m: any) => (m?.role === "user" || m?.role === "assistant") && typeof m.text === "string");
+
 function fromJson(raw: string): Chat[] {
   const data = JSON.parse(raw);
+  if (data?.app === "chat-archiv") {
+    if (!Array.isArray(data.chats) || !data.chats.every(isChat)) throw new Error("Das Backup ist beschädigt");
+    return data.chats;
+  }
   const list = Array.isArray(data) ? data : [data];
   if (!list.some((c) => c?.mapping)) throw new Error("Keine ChatGPT-Konversationen gefunden");
   return list.map(fromConversation).filter((c): c is Chat => c !== null);

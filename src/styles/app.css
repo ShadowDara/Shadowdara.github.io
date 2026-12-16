@@ -8,7 +8,7 @@ h1 { margin: 0; font-size: 1.3rem; }
 .upload { background: var(--accent); color: var(--bg); padding: .5rem; border-radius: 6px; text-align: center; cursor: pointer; }
 .upload input { position: absolute; opacity: 0; width: 1px; }
 .upload:focus-within { outline: 3px solid var(--mark); }
-#search, #pastebox input, textarea, #paste-save { font: inherit; padding: .5rem; }
+#search, #pastebox input, textarea, #paste-save, #export { font: inherit; padding: .5rem; }
 summary { cursor: pointer; }
 #pastebox input, textarea { width: 100%; margin-top: .5rem; }
 textarea { resize: vertical; max-height: 30dvh; }
@@ -36,7 +36,7 @@ mark { background: var(--mark); color: inherit; }
   aside > * { flex-shrink: 0; }
   ul { overflow: visible; }
   main { padding: 0 1rem calc(2rem + env(safe-area-inset-bottom)); }
-  .upload, summary, #search, #paste-save, .delete, .back { min-height: 48px; }
+  .upload, summary, #search, #paste-save, #export, .delete, .back { min-height: 48px; }
   .upload, summary { display: flex; align-items: center; justify-content: center; }
   li button { padding: .8rem .5rem; border-bottom: 1px solid #8884; }
   .back { display: block; position: sticky; top: 0; width: 100%; font: inherit; text-align: left;
