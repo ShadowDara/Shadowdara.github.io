@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --bg: light-dark(#fff, #17191f); --side: light-dark(#eef0f6, #20232c);
+  --ink: light-dark(#1b1e2b, #e6e8f0); --accent: light-dark(#3340c4, #9aa5ff); --mark: light-dark(#ffe66b, #6b5a00); }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-columns: 20rem minmax(0, 1fr);
+  font: 16px/1.6 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+aside { background: var(--side); padding: 1rem; display: flex; flex-direction: column; gap: .75rem; min-height: 0; }
+h1 { margin: 0; font-size: 1.3rem; }
+.upload { background: var(--accent); color: var(--bg); padding: .5rem; border-radius: 6px; text-align: center; cursor: pointer; }
+.upload input { position: absolute; opacity: 0; width: 1px; }
+.upload:focus-within { outline: 3px solid var(--mark); }
+#search, #pastebox input, textarea, #paste-save { font: inherit; padding: .5rem; }
+summary { cursor: pointer; }
+#pastebox input, textarea { width: 100%; margin-top: .5rem; }
+textarea { resize: vertical; max-height: 30dvh; }
+#status { margin: 0; font-size: .85rem; opacity: .75; }
+ul { list-style: none; margin: 0; padding: 0; overflow: auto; }
+li button { width: 100%; text-align: left; display: grid; font: inherit; color: inherit; background: none;
+  border: 0; border-left: 3px solid transparent; padding: .5rem; cursor: pointer; overflow-wrap: anywhere; }
+li button.active { border-color: var(--accent); background: var(--bg); }
+time, li span { font-size: .8rem; opacity: .7; }
+main { overflow: auto; padding: 2rem max(1rem, calc((100% - 48rem) / 2)); }
+section { margin: 1.5rem 0; overflow-wrap: break-word; }
+section.user { margin-left: 15%; background: var(--side); padding: .1rem 1rem; border-radius: 12px; }
+pre, table, .katex-display { overflow-x: auto; max-width: 100%; }
+pre { background: var(--side); padding: 1rem; border-radius: 6px; }
+table { display: block; border-collapse: collapse; }
+th, td { border: 1px solid #8886; padding: .3rem .6rem; }
+mark { background: var(--mark); color: inherit; }
+.delete { font: inherit; font-size: .85rem; cursor: pointer; }
+@media (max-width: 700px) {
+  body { grid-template-columns: 1fr; grid-template-rows: 45dvh minmax(0, 1fr); }
+  main { padding: 1rem; }
+}

@@ -1,0 +1,33 @@
+---
+import "katex/dist/katex.min.css";
+import "../styles/app.css";
+---
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat-Archiv</title>
+  </head>
+  <body>
+    <aside>
+      <h1>Chat-Archiv</h1>
+      <label class="upload">
+        Chats importieren
+        <input id="file" type="file" multiple accept=".zip,.json,.md,.txt" />
+      </label>
+      <details id="pastebox">
+        <summary>Text einfügen</summary>
+        <input id="paste-title" placeholder="Titel (optional)" aria-label="Titel" />
+        <textarea id="paste" rows="6" placeholder="Chat oder Antwort hier einfügen" aria-label="Chat-Text"></textarea>
+        <button id="paste-save" type="button">Speichern</button>
+      </details>
+      <input id="search" type="search" placeholder="Alle Chats durchsuchen" aria-label="Alle Chats durchsuchen" />
+      <p id="status" role="status"></p>
+      <ul id="list"></ul>
+    </aside>
+    <main id="view">
+      <p class="empty">Zieh deinen ChatGPT-Export (ZIP oder JSON) oder eine Markdown-Datei hierher. Alles bleibt in diesem Browser.</p>
+    </main>
+    <script>import "../lib/app.ts";</script>
+  </body>
+</html>
